@@ -30,6 +30,7 @@ a{color:var(--c2)}a:focus-visible,button:focus-visible{outline:3px solid var(--c
 .hn nav a.on::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#fff;margin:2px auto 0}
 .hr{display:flex;align-items:center;gap:14px}.hr .lk{color:#fff;font-size:.82rem;text-decoration:none}
 .pill{display:inline-block;background:#0f0b24;color:#fff;border-radius:999px;padding:9px 20px;font-weight:700;font-size:.82rem;text-decoration:none;transition:.2s}.pill:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.cta .pill.alt{background:transparent;border:1.5px solid rgba(255,255,255,.75);padding:11.5px 26.5px}.cta .pill.alt:hover{background:rgba(255,255,255,.12)}
 .tg{cursor:pointer;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:50%;width:34px;height:34px;flex:none}
 .hb{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:470px;margin-top:26px}
 .ht h1{font:800 clamp(2.5rem,5.6vw,4.2rem)/1.05 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em;margin:0 0 16px}
@@ -129,20 +130,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;text-align:center;co
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="sb" id="sb"><div class="wrap"><a class="brand" href="#top" aria-label="Back to top"><b>Sarathsanjeev R</b></a><nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div></div>
+<div class="sb" id="sb"><div class="wrap"><a class="brand" href="#top" aria-label="Back to top"><b>Sarathsanjeev R</b></a><nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="Sarathsanjeev_R_Resume.pdf" download>Resume</a></nav></div></div>
 <main>
 <div class="stage" id="top"><div class="heroCard" id="hero">
   <div class="hn">
     <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.500a2.5 2.5 0 010 5z"/></svg><span>SARATH<b>SANJEEV</b></span></a>
     <nav aria-label="Sections"><a class="on" href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a></nav>
-    <div class="hr"><a class="lk" href="https://linkedin.com/in/sarathsanjeev-r/" rel="noopener">LinkedIn</a><a class="pill" href="#contact">Contact me</a></div>
+    <div class="hr"><a class="lk" href="https://www.linkedin.com/in/sarathsanjeev-r/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="pill" href="#contact">Contact me</a></div>
   </div>
   <div class="hb">
     <div class="ht">
       <h1>Hi, I’m<br>Sarathsanjeev R</h1>
       <span class="sub"><span id="role">SQL Server DBA</span></span>
       <p>SQL Server DBA with 3 years of IT experience, supporting enterprise production databases for UPS through IBM. I keep databases available, fast, and recoverable, and I build Copilot agents that help my team find problems sooner.</p>
-      <div class="cta"><a class="pill" href="mailto:Sarathsanjeev3003@gmail.com">Email me</a><a class="play" href="https://linkedin.com/in/sarathsanjeev-r/" rel="noopener"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="14" cy="14" r="12"/><path d="M11.5 9.5l7 4.5-7 4.5z" fill="#fff" stroke="none"/></svg> View LinkedIn</a></div>
+      <div class="cta"><a class="pill" href="Sarathsanjeev_R_Resume.pdf" download>Download resume</a><a class="pill alt" href="mailto:Sarathsanjeev3003@gmail.com">Email me</a><a class="play" href="https://www.linkedin.com/in/sarathsanjeev-r/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="14" cy="14" r="12"/><path d="M11.5 9.5l7 4.5-7 4.5z" fill="#fff" stroke="none"/></svg> View LinkedIn</a></div>
     </div>
     <div class="vis" id="vis">
       <div class="ly" data-d="6" style="left:6%;top:60%;width:80%;height:26%"><i class="ell"></i></div>
@@ -195,7 +196,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;text-align:center;co
   <div class="card rv"><h3>Database platform</h3><ul class="tags"><li>SQL Server 2016</li><li>2017</li><li>2019</li><li>2022</li><li>2025</li></ul></div>
   <div class="card rv"><h3>High availability and DR</h3><ul class="tags"><li>Always On AG</li><li>Distributed AG</li><li>Read scale AG</li><li>Failover Clusters</li><li>Database Mirroring</li><li>Replication</li></ul></div>
   <div class="card rv"><h3>Administration</h3><ul class="tags"><li>Installation</li><li>Patching and upgrades</li><li>Backup and recovery</li><li>Database refresh</li><li>DBCC CHECKDB</li><li>Capacity planning</li></ul></div>
-  <div class="card rv"><h3>Performance and security</h3><ul class="tags"><li>Extended Events</li><li>SQL Profiler</li><li>Blocking and deadlocks</li><li>Logins and roles</li><li>TDE</li></ul></div>
+  <div class="card rv"><h3>Performance and security</h3><ul class="tags"><li>Extended Events</li><li>SQL Profiler</li><li>Blocking and deadlocks</li><li>Query tuning</li><li>Logins and roles</li><li>TDE</li></ul></div>
   <div class="card rv"><h3>Automation and DevOps</h3><ul class="tags"><li>T-SQL</li><li>PowerShell</li><li>Azure TFS CI/CD</li><li>Ansible</li><li>Copilot agents</li></ul></div>
   <div class="card rv"><h3>Tools and cloud</h3><ul class="tags"><li>SolarWinds SentryOne</li><li>ServiceNow</li><li>Power BI</li><li>Grafana</li><li>Dynatrace</li><li>Azure SQL (learning)</li></ul></div>
 </div></div></section>
@@ -222,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;text-align:center;co
 
 <section id="contact" class="contact"><div class="wrap rv"><h2>Let’s connect</h2>
   <p>Hiring for a SQL Server DBA role, or want to talk about high availability, performance tuning, or Copilot agents for operations teams? Send me a message.</p>
-  <div class="btns"><a class="btn p" href="mailto:Sarathsanjeev3003@gmail.com">Sarathsanjeev3003@gmail.com</a><a class="btn" href="tel:+919751312574">+91 97513 12574</a><a class="btn" href="https://linkedin.com/in/sarathsanjeev-r/" rel="noopener">LinkedIn profile</a></div>
+  <div class="btns"><a class="btn p" href="mailto:Sarathsanjeev3003@gmail.com">Sarathsanjeev3003@gmail.com</a><a class="btn" href="Sarathsanjeev_R_Resume.pdf" download>Download resume</a><a class="btn" href="tel:+919751312574">+91 97513 12574</a><a class="btn" href="https://www.linkedin.com/in/sarathsanjeev-r/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></div>
 </div></section>
 </main>
 <footer>© 2026 Sarathsanjeev R</footer>
