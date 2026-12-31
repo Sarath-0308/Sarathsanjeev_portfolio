@@ -186,6 +186,24 @@ h2.sa.go{animation-name:focus}@keyframes focus{from{opacity:0;filter:blur(16px);
 @keyframes ring{50%{transform:scale(1.08);opacity:.45}}
 .pic img{animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -12px}}
 @media (prefers-reduced-motion:reduce){.pic::before,.pic img{animation:none}}
+
+.statsrow h2{text-align:center}.statsrow h2::after{margin-inline:auto}
+.statsrow .side{perspective:1100px}
+.statsrow .side div{text-align:center;padding:34px 18px 24px;overflow:visible;transform-style:preserve-3d;background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--a) 38%,transparent),transparent 70%),#1b1236;box-shadow:0 24px 40px rgba(0,0,0,.45)}
+.statsrow .side .ic{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;font-size:1.7rem;border:2px solid var(--a);box-shadow:0 0 24px var(--a);transform:translateZ(45px)}
+.statsrow .side b{font:3.4rem/1.1 Anton,Impact,sans-serif;text-shadow:0 0 22px var(--a);transform:translateZ(30px)}
+.statsrow .side small{display:block;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;color:#b9aee8}
+section>.wrap{transform-origin:50% 0}
+
+.statsrow h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}.statsrow h2::before{content:none}
+.statsrow .side b{font-size:2.4rem;text-shadow:none}
+.statsrow .side .ic{width:52px;height:52px;font-size:1.35rem;box-shadow:0 0 10px var(--a)}
+.statsrow .side div{overflow:hidden;clip-path:inset(-6px 0 0 0 round 18px)}.statsrow .side div::before{box-shadow:none}
+.statsrow .side small{position:absolute;inset:0;margin:0;border:0;border-top:5px solid var(--a);border-radius:18px;display:flex;align-items:center;justify-content:center;padding:20px;background:#1b1236;color:#fff;font-size:.95rem;line-height:1.6;transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.statsrow .side div:hover small,.statsrow .side div:focus small{transform:translateY(0)}
+
+:root{--c1:#a78bfa;--c1b:#ddd6fe;--c2:#c4b5fd;--c3:#8b5cf6;--good:#c084fc;--onc:#fff;--glow:rgba(139,92,246,.4)}
+section h2{display:block;text-align:center;font-size:clamp(1.8rem,3.5vw,2.6rem)}section h2::before{content:none}section h2::after{margin-inline:auto}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -210,7 +228,7 @@ h2.sa.go{animation-name:focus}@keyframes focus{from{opacity:0;filter:blur(16px);
   </div>
 </div></div>
 
-<section id="glance"><div class="wrap statsrow"><h2>At a glance</h2><div class="side"><div style="--a:#a99be0"><b>3 yrs</b>In IT</div><div style="--a:#7fb2e0"><b>7000+</b>Servers my team supports</div><div style="--a:#d9a05b"><b>24x7</b>Production support</div><div style="--a:#4cc38a"><b>3</b>Copilot agents</div></div></div></section>
+<section id="glance"><div class="wrap statsrow"><h2>At a glance</h2><div class="side"><div tabindex="0" style="--a:#a78bfa"><span class="ic" aria-hidden="true">📅</span><b>3 yrs</b>In IT<small>Now a SQL Server DBA, supporting production databases for UPS through IBM.</small></div><div tabindex="0" style="--a:#818cf8"><span class="ic" aria-hidden="true">🖥️</span><b>7000+</b>Servers my team supports<small>My team looks after a large shared server estate.</small></div><div tabindex="0" style="--a:#c084fc"><span class="ic" aria-hidden="true">⏱️</span><b>24x7</b>Production support<small>Keeping databases available, fast and recoverable.</small></div><div tabindex="0" style="--a:#e879f9"><span class="ic" aria-hidden="true">🤖</span><b>3</b>Copilot agents<small>One built and two in progress, to help my team find problems sooner.</small></div></div></div></section>
 
 <section id="about"><div class="wrap about rv"><h2>About me</h2>
   <div class="abgrid">
@@ -327,6 +345,18 @@ g.className='side play';var id=++run,t0=performance.now();
 (function(){var p=document.querySelector('.pic');if(!p||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect();p.style.transform='perspective(900px) rotateY('+((e.clientX-r.left)/r.width-.5)*12+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*8+'deg)'});
 p.addEventListener('pointerleave',function(){p.style.transform=''})})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var secs=[].slice.call(document.querySelectorAll('section')),wait=false;
+function tilt(){wait=false;var h=innerHeight;secs.forEach(function(x){var w=x.querySelector('.wrap');if(!w)return;var t=Math.max(0,Math.min(1,(x.getBoundingClientRect().top-h*.35)/(h*.65)));w.style.transform=t?'perspective(1200px) rotateX('+t*22+'deg) translateY('+t*40+'px) scale('+(1-t*.08)+')':''})}
+function ask(){if(!wait){wait=true;requestAnimationFrame(tilt)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);ask();
+document.querySelectorAll('.statsrow .side>div').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*22+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*22+'deg) translateY(-8px)'});
+c.addEventListener('pointerleave',function(){c.style.transform=''})});
+})();
 </script>
 </body>
 </html>
