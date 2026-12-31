@@ -204,6 +204,15 @@ section>.wrap{transform-origin:50% 0}
 
 :root{--c1:#a78bfa;--c1b:#ddd6fe;--c2:#c4b5fd;--c3:#8b5cf6;--good:#c084fc;--onc:#fff;--glow:rgba(139,92,246,.4)}
 section h2{display:block;text-align:center;font-size:clamp(1.8rem,3.5vw,2.6rem)}section h2::before{content:none}section h2::after{margin-inline:auto}
+
+.award{position:relative;overflow:hidden;margin-top:16px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(139,92,246,.38),#150d2b 70%);border:1px solid #a78bfa;box-shadow:0 12px 30px rgba(76,29,149,.45)}
+.award em{font:700 .75rem ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#ddd6fe}.award p{margin:8px 0 0}
+.award::after{content:"";position:absolute;top:-50%;bottom:-50%;width:35%;left:-60%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);pointer-events:none}
+.award.shine::after{animation:shine 1.4s ease .3s}.award:hover::after{animation:shine 1s ease}@keyframes shine{to{left:130%}}
+@media (prefers-reduced-motion:reduce){.award::after{display:none}}
+
+.hb{padding-bottom:36px}.ht .cta,.ht>:last-child{margin-bottom:0}
+.confetti{position:fixed;z-index:90;width:8px;height:12px;pointer-events:none;border-radius:2px}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -269,7 +278,7 @@ section h2{display:block;text-align:center;font-size:clamp(1.8rem,3.5vw,2.6rem)}
     <p style="margin:0">I support the SQL Server environments behind logistics, tracking, and operational systems for UPS.</p>
     <ul><li>Administer SQL Server 2016–2022 across production, development, and UAT.</li><li>Manage Always On AG, failover clusters, and database mirroring.</li><li>Handle patching, upgrades, backup and recovery, and database refreshes.</li><li>Resolve blocking, deadlocks, long-running queries, and job failures with Extended Events and SQL Profiler.</li><li>Implement security (logins, roles, permissions, TDE) and automate maintenance with T-SQL and PowerShell.</li><li>Provide 24x7 production support as part of a team covering 7,000+ servers, meeting SLA targets.</li><li>Plan capacity, monitor disk space, and work with application and infrastructure teams on deployments and tuning.</li><li>Write SOPs, runbooks, and technical documentation.</li></ul></div>
   <div class="job rv"><h3>Network Support Engineer</h3><div class="meta">Avary Technology. January 2024 to October 2024.</div>
-    <ul><li>Gave client-side support for hardware, software, and network issues within SLA, including basic SQL Server monitoring and alert response.</li><li>Troubleshot DHCP, DNS, and server installation issues, plus SQL Server connectivity problems such as named instances, ports, and SQL Browser.</li><li>Maintained operating systems, applications, and IT asset documentation, and escalated performance issues to senior DBAs.</li></ul></div>
+    <ul><li>Provided client-side technical support for hardware, software, and network issues within SLA timelines, including basic SQL Server instance monitoring and alert response.</li><li>Troubleshot network issues (DHCP, DNS, server installations) and SQL Server connectivity problems such as named instance resolution, port configuration, and SQL Browser service.</li><li>Installed and maintained operating systems, desktop applications, and peripherals, including SQL Server installations and patch updates.</li><li>Performed system and network maintenance and basic security tasks, including SQL Server backup and restore, DBCC CHECKDB integrity checks, and user access management.</li><li>Maintained IT asset documentation, including SQL Server instance and database inventory and job schedules, and escalated performance issues to senior DBAs.</li></ul></div>
 </div></div></section>
 
 <section id="projects"><div class="wrap"><h2 class="rv">Projects</h2><div class="cards">
@@ -279,8 +288,8 @@ section h2{display:block;text-align:center;font-size:clamp(1.8rem,3.5vw,2.6rem)}
 </div></div></section>
 
 <section><div class="wrap two">
-  <div class="rv"><h2>Achievements</h2><ul><li>Recognized by senior management for quickly identifying and resolving a critical production issue.</li><li>Co-hosted an All Hands Meeting with senior leadership and key stakeholders.</li></ul></div>
-  <div class="rv"><h2>Education</h2><p style="margin:0"><b>Bachelor of Computer Science (B.Sc. CS)</b><br>D.R.B.C.C.C. Hindu College, Pattabiram, Chennai</p></div>
+  <div class="rv"><h2>Achievements</h2><div class="award"><em>★ Exclusive recognition</em><p>Recognized by senior management for quickly identifying and resolving a critical production issue.</p></div><div class="award"><em>★ Leadership spotlight</em><p>Co-hosted an All Hands Meeting with senior leadership and key stakeholders.</p></div></div>
+  <div class="rv"><h2>Education</h2><div class="award edu"><em>🎓 Degree</em><p><b>Bachelor of Computer Science (B.Sc. CS)</b><br>D.R.B.C.C.C. Hindu College, Pattabiram, Chennai</p></div></div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap rv"><h2>Let’s connect</h2>
@@ -357,6 +366,18 @@ document.querySelectorAll('.statsrow .side>div').forEach(function(c){
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transform='rotateY('+((e.clientX-r.left)/r.width-.5)*22+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*22+'deg) translateY(-8px)'});
 c.addEventListener('pointerleave',function(){c.style.transform=''})});
 })();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('shine',e.isIntersecting)})},{threshold:.6});document.querySelectorAll('.award').forEach(function(a){o.observe(a)})})();
+</script>
+<script>
+(function(){if(!document.body.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var C=['#a78bfa','#e879f9','#fbbf24','#ffffff','#8b5cf6'];
+function party(a){if(a.busy)return;a.busy=true;setTimeout(function(){a.busy=false},1600);var r=a.getBoundingClientRect();
+for(var i=0;i<70;i++){var p=document.createElement('i');p.className='confetti';p.style.background=C[i%5];p.style.left=r.left+r.width/2+'px';p.style.top=r.top+20+'px';document.body.appendChild(p);
+var x=(Math.random()-.5)*r.width*1.3,y=-60-Math.random()*160,t=Math.random()*900-450;
+p.animate([{transform:'none',opacity:1},{transform:'translate('+x*.7+'px,'+y+'px) rotate('+t+'deg)',opacity:1,offset:.4},{transform:'translate('+x+'px,'+(y+280)+'px) rotate('+t*2+'deg)',opacity:0}],{duration:1500,easing:'ease-out'}).onfinish=(function(e){return function(){e.remove()}})(p)}}
+document.querySelectorAll('.award:not(.edu)').forEach(function(a){a.addEventListener('pointerenter',function(){party(a)});a.addEventListener('click',function(){party(a)})})})();
 </script>
 </body>
 </html>
