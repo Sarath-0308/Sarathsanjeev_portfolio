@@ -168,6 +168,24 @@ section .card:hover,section .job:hover{transform:translateY(-6px);border-color:#
 
 .pic{max-width:480px}.pic img{aspect-ratio:1.15;object-fit:cover;object-position:top;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
 .hb{align-items:center}.statsrow{margin-top:28px}.statsrow .side{margin:0}
+
+.sa{opacity:0}.sa.go{opacity:1;animation:flip .8s cubic-bezier(.2,.9,.3,1.2) var(--d,0s) backwards}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(-55deg) translateY(50px)}}
+h2.sa.go{animation-name:focus}@keyframes focus{from{opacity:0;filter:blur(16px);transform:translateX(-30px)}}
+.job.sa.go{animation-name:pop}@keyframes pop{from{opacity:0;transform:translateX(-60px) scale(.9)}}
+.js .timeline::before{transform-origin:top;transform:scaleY(0);transition:transform 1.6s ease}.js .timeline.draw::before{transform:scaleY(1)}
+
+.statsrow .side{margin-top:22px}.statsrow .side div{position:relative;border-top-color:transparent}
+.statsrow .side div::before{content:"";position:absolute;left:14px;right:14px;top:-4px;height:5px;border-radius:9px;background:var(--a);box-shadow:0 0 18px var(--a);transform-origin:left;transition:transform .9s .5s}
+.statsrow .side.wait div{opacity:0}.statsrow .side.wait div::before{transform:scaleX(0);transition:none}
+.statsrow .side.play div{animation:bounce .9s cubic-bezier(.2,1.6,.4,1) calc(var(--i)*.15s) backwards}
+@keyframes bounce{from{opacity:0;transform:translateY(90px) scale(.6) rotate(-6deg)}}
+
+.pic{position:relative;isolation:isolate;transition:transform .25s}
+.pic::before{content:"";position:absolute;z-index:-1;left:8%;width:66%;top:3.5%;aspect-ratio:1;border-radius:50%;border:3px solid #a855f7;box-shadow:0 0 40px #7c3aed,inset 0 0 40px #7c3aed;animation:ring 3s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.08);opacity:.45}}
+.pic img{animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -12px}}
+@media (prefers-reduced-motion:reduce){.pic::before,.pic img{animation:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -192,7 +210,7 @@ section .card:hover,section .job:hover{transform:translateY(-6px);border-color:#
   </div>
 </div></div>
 
-<div class="wrap statsrow"><div class="side"><div style="--a:#a99be0"><b>3 yrs</b>In IT</div><div style="--a:#7fb2e0"><b>7000+</b>Servers my team supports</div><div style="--a:#d9a05b"><b>24x7</b>Production support</div><div style="--a:#4cc38a"><b>3</b>Copilot agents</div></div></div>
+<section id="glance"><div class="wrap statsrow"><h2>At a glance</h2><div class="side"><div style="--a:#a99be0"><b>3 yrs</b>In IT</div><div style="--a:#7fb2e0"><b>7000+</b>Servers my team supports</div><div style="--a:#d9a05b"><b>24x7</b>Production support</div><div style="--a:#4cc38a"><b>3</b>Copilot agents</div></div></div></section>
 
 <section id="about"><div class="wrap about rv"><h2>About me</h2>
   <div class="abgrid">
@@ -282,6 +300,33 @@ function mail(){location.href='mailto:Sarathsanjeev3003@gmail.com?subject=Resume
 links.forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();if(!dl&&window.claude)return mail();var bin=atob($('rb64').textContent.trim()),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);var blob=new Blob([u],{type:'application/pdf'});if(dl)return dl.save({filename:'Sarathsanjeev_R_Resume.pdf',data:blob}).catch(function(){});var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='Sarathsanjeev_R_Resume.pdf';document.body.appendChild(l);l.click();l.remove()})});
 if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d});
 })();
+</script>
+<script>
+(function(){
+var tl=document.querySelectorAll('.timeline');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){tl.forEach(function(t){t.classList.add('draw')});return}
+var o=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;var x=e.target;o.unobserve(x);if(x.classList.contains('timeline')){x.classList.add('draw');return}x.style.setProperty('--d',n++*.12+'s');x.classList.add('go');x.addEventListener('animationend',function f(ev){if(ev.target!==x)return;x.classList.remove('sa','go');x.removeEventListener('animationend',f)})})},{threshold:.12});
+document.querySelectorAll('section h2,section .card,section .job').forEach(function(x){x.classList.remove('rv');x.classList.add('sa');o.observe(x)});
+tl.forEach(function(t){o.observe(t)});
+})();
+</script>
+<script>
+(function(){
+var g=document.querySelector('.statsrow .side');
+if(!g||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=[].slice.call(g.children),num=c.map(function(d){return d.querySelector('b')}),txt=num.map(function(b){return b.textContent}),run=0;
+c.forEach(function(d,i){d.style.setProperty('--i',i)});g.classList.add('wait');
+new IntersectionObserver(function(es){var e=es[es.length-1];
+if(!e.isIntersecting){run++;g.className='side wait';return}
+if(e.intersectionRatio<.35||g.classList.contains('play'))return;
+g.className='side play';var id=++run,t0=performance.now();
+(function step(t){if(id!==run)return;var p=Math.max(0,Math.min(1,(t-t0)/1400));num.forEach(function(b,i){b.textContent=txt[i].replace(/^\d+/,function(n){return Math.round(n*p)})});if(p<1)requestAnimationFrame(step)})(t0)},{threshold:[0,.35]}).observe(g);
+})();
+</script>
+<script>
+(function(){var p=document.querySelector('.pic');if(!p||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+p.addEventListener('pointermove',function(e){var r=p.getBoundingClientRect();p.style.transform='perspective(900px) rotateY('+((e.clientX-r.left)/r.width-.5)*12+'deg) rotateX('+(.5-(e.clientY-r.top)/r.height)*8+'deg)'});
+p.addEventListener('pointerleave',function(){p.style.transform=''})})();
 </script>
 </body>
 </html>
